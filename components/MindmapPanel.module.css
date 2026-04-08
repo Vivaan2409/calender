@@ -1,0 +1,209 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+}
+
+.mindmapPanel {
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  right: -30px; /* Offset a bit from the right */
+  width: 400px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-left: 6px solid var(--primary-color);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  border-bottom: 2px dashed var(--grid-border);
+  padding-bottom: 1rem;
+}
+
+.dateLabel {
+  display: flex;
+  flex-direction: column;
+}
+
+.dayNum {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary-color);
+}
+
+.monthLabel {
+  font-size: 1.2rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.mindmapContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionTitle {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.editorArea, .viewArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.textArea {
+  flex: 1;
+  resize: none;
+  border: none;
+  background: #fdfdfd;
+  padding: 1rem;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+  outline: none;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.diaryText {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #444;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  font-style: italic;
+}
+
+.saveBtn, .editBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.saveBtn:hover, .editBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.editBtn {
+  background: #f3f4f6;
+  color: #333;
+}
+
+.editBtn:hover {
+  background: #e5e7eb;
+}
+
+/* Radiating Decorative Nodes (Mindmap Style) */
+.radiatingNodes {
+  position: absolute;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  pointer-events: none;
+}
+
+.node {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(245,245,245,0.95) 100%);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0,0,0,0.05);
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-weight: 600;
+  color: #555;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.node::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background: var(--primary-color);
+  z-index: -1;
+}
+
+.n1 { transform: translateX(20px); }
+.n3 { transform: translateX(20px); }
+
+@media (max-width: 768px) {
+  .mindmapPanel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    top: 10%;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    border-left: none;
+    border-top: 6px solid var(--primary-color);
+  }
+  
+  .radiatingNodes {
+    display: none;
+  }
+}

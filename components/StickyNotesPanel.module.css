@@ -1,0 +1,100 @@
+.notesContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through container */
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 8px; /* Match calendar paper */
+}
+
+.addNoteBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  border: none;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, background 0.2s;
+  z-index: 35;
+}
+
+.addNoteBtn:hover {
+  transform: scale(1.1);
+}
+
+.stickyNote {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  padding: 20px 15px 15px 15px;
+  box-shadow: 4px 8px 20px rgba(0,0,0,0.15), inset 0 0 10px rgba(255,255,255,0.4);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  /* Paper fold bottom corner effect */
+  border-bottom-right-radius: 15px;
+}
+
+.stickyNote::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-width: 15px 15px 0 0;
+  border-style: solid;
+  border-color: rgba(0,0,0,0.1) white;
+  border-bottom-right-radius: 15px;
+}
+
+.dragHandle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  cursor: grab;
+  background: rgba(0,0,0,0.03);
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.deleteBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.deleteBtn:hover {
+  opacity: 1;
+}
+
+.noteInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #333;
+  outline: none;
+}

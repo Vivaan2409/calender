@@ -1,0 +1,161 @@
+.dayCellContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 8px;
+  background-color: transparent;
+  transition: color 0.2s ease;
+  min-height: 60px;
+}
+
+.dayNumber {
+  z-index: 2;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.notCurrentMonth {
+  color: #ccc;
+}
+
+.weekend .dayNumber {
+  color: var(--primary-color, #0070f3);
+}
+
+.notCurrentMonth.weekend .dayNumber {
+  color: #bbb;
+}
+
+/* Background Highlight Layer */
+.selectionBackground {
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+/* Specific Selection States */
+.selectedOnly {
+  background: linear-gradient(135deg, var(--primary-color) 0%, rgba(0, 112, 243, 0.85) 100%);
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 112, 243, 0.25);
+}
+
+.selectedStart {
+  background: linear-gradient(135deg, var(--primary-color) 0%, rgba(0, 112, 243, 0.9) 100%);
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  right: -5px; /* connect to next cell */
+}
+
+.selectedEnd {
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.9) 0%, var(--primary-color) 100%);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  left: -5px; /* connect to prev cell */
+}
+
+.selectedBetween {
+  background-color: rgba(0, 112, 243, 0.2);
+  border-radius: 0;
+  left: -5px;
+  right: -5px;
+}
+
+/* Active mindmap mode */
+.activeMindmap {
+  background-color: #fff;
+  box-shadow: 0 0 0 3px var(--primary-color), 0 10px 15px -3px rgba(0,0,0,0.1);
+  z-index: 10;
+  border-radius: 12px;
+}
+
+/* Dynamic text color when selected */
+.selectedOnly + .dayNumber,
+.selectedStart + .dayNumber,
+.selectedEnd + .dayNumber {
+  color: #fff;
+}
+
+.diaryToggleBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+  z-index: 3;
+}
+
+.dayCellContainer:hover .diaryToggleBtn {
+  opacity: 1;
+}
+
+.diaryToggleBtn:hover {
+  background: rgba(0,0,0,0.05);
+  color: var(--primary-color);
+}
+
+.infoStack {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 5;
+}
+
+.rangeMarker {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: white;
+  background-color: var(--primary-color);
+  padding: 2px 4px;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.notePreview {
+  font-size: 0.70rem;
+  color: #555;
+  background: rgba(255, 248, 204, 0.95);
+  padding: 2px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  z-index: 5;
+  border-left: 2px solid #fbbf24;
+  cursor: pointer;
+}
+
+.notePreview:hover {
+  background: #fef08a;
+  color: #000;
+}
