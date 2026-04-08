@@ -2,22 +2,25 @@
 
 import React, { useState, useEffect } from 'react';
 import { format } from 'date-fns';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import styles from './DayCell.module.css';
 
-export default function DayCell({ day, isCurrentMonth, isStart, isEnd, isBetween, hasEnd, isActive, markerLabel, onClick, onOpenDiary }) {
+export default function DayCell({ day, isCurrentMonth, isStart, isEnd, isBetween, hasEnd, isActive, markerLabel, holiday, onClick, onOpenDiary }) {
   const isWeekend = day.getDay() === 0 || day.getDay() === 6;
-  const [notePreview, setNotePreview] = useState('');
+  const [hasNote, setHasNote] = useState(false);
+  const [fullNote, setFullNote] = useState('');
+  const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
     const key = `diary_${format(day, 'yyyy-MM-dd')}`;
     const handleStorage = () => {
       const text = localStorage.getItem(key);
       if (text && text.trim().length > 0) {
-         const words = text.trim().split(/\s+/);
-         setNotePreview(words.slice(0, 2).join(' ') + (words.length > 2 ? '...' : ''));
+         setHasNote(true);
+         setFullNote(text.trim());
       } else {
-         setNotePreview('');
+         setHasNote(false);
+         setFullNote('');
       }
     };
     
@@ -36,6 +39,11 @@ export default function DayCell({ day, isCurrentMonth, isStart, isEnd, isBetween
   if (isEnd) selectionClass = styles.selectedEnd;
   if (isBetween) selectionClass = styles.selectedBetween;
 
+  const handleDotClick = (e) => {
+    e.stopPropagation();
+    setShowTooltip(!showTooltip);
+  };
+
   return (
     <motion.div 
       className={`
@@ -45,6 +53,7 @@ export default function DayCell({ day, isCurrentMonth, isStart, isEnd, isBetween
         ${isActive ? styles.activeMindmap : ''}
       `}
       onClick={onClick}
+      onMouseLeave={() => setShowTooltip(false)}
       whileHover={{ scale: isActive ? 1 : 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
@@ -54,26 +63,27 @@ export default function DayCell({ day, isCurrentMonth, isStart, isEnd, isBetween
         {format(day, 'd')}
       </span>
 
-      <div className={styles.infoStack}>
-        {markerLabel && (
-          <div className={styles.rangeMarker}>
-            {markerLabel}
-          </div>
-        )}
-
-        {notePreview && (
-          <div 
-            className={styles.notePreview} 
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenDiary();
-            }}
-            title="Click to view full note"
-          >
-            {notePreview}
-          </div>
-        )}
+      <div className={styles.dotContainer}>
+        {holiday && <div className={styles.emojiMarker} onClick={handleDotClick} title={holiday.name}>{holiday.emoji}</div>}
+        {markerLabel && <div className={`${styles.dot} ${styles.markerDot}`} onClick={handleDotClick} />}
+        {hasNote && <div className={`${styles.dot} ${styles.noteDot}`} onClick={handleDotClick} />}
       </div>
+
+      <AnimatePresence>
+        {showTooltip && (holiday || markerLabel || hasNote) && (
+          <motion.div 
+            className={styles.clickTooltip}
+            initial={{ opacity: 0, y: 10, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 5, scale: 0.9 }}
+            onClick={(e) => { e.stopPropagation(); onOpenDiary(); }}
+          >
+            {holiday && <div className={styles.tooltipLine}>{holiday.emoji} {holiday.name}</div>}
+            {markerLabel && <div className={styles.tooltipLine}>🚩 {markerLabel}</div>}
+            {hasNote && <div className={styles.tooltipLine}>📝 {fullNote.substring(0, 30)}{fullNote.length > 30 ? '...' : ''} <span className={styles.readMore}>(click to open)</span></div>}
+          </motion.div>
+        )}
+      </AnimatePresence>
       
       {/* Decorative button to open diary */}
       <button 

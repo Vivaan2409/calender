@@ -10,6 +10,7 @@ import MindmapPanel from './MindmapPanel';
 import StickyNotesPanel from './StickyNotesPanel';
 import RangeMarkerModal from './RangeMarkerModal';
 import { format } from 'date-fns';
+import { Sun, Moon } from 'lucide-react';
 
 export default function WallCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -20,6 +21,7 @@ export default function WallCalendar() {
   
   // State for Mindmap panel
   const [activeDate, setActiveDate] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
 
   // Load from local storage
   const [mounted, setMounted] = useState(false);
@@ -29,7 +31,25 @@ export default function WallCalendar() {
     if (savedMarkers) {
       try { setMarkers(JSON.parse(savedMarkers)); } catch(e){}
     }
+    
+    // Load theme
+    const themePref = localStorage.getItem('theme_preference');
+    if (themePref === 'dark') {
+      setDarkMode(true);
+      document.documentElement.classList.add('dark');
+    }
   }, []);
+
+  const handleToggleTheme = () => {
+    setDarkMode(!darkMode);
+    if (!darkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme_preference', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme_preference', 'light');
+    }
+  };
 
   const handleCreateMarker = (label) => {
     const newMarker = {
@@ -48,6 +68,14 @@ export default function WallCalendar() {
 
   return (
     <div className={styles.container}>
+      <button 
+        className={styles.themeToggle} 
+        onClick={handleToggleTheme}
+        title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+      >
+        {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+      </button>
+
       <StickyNotesPanel currentDate={currentDate} />
       <RangeMarkerModal 
         selectedRange={selectedRange} 

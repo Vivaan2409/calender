@@ -84,7 +84,7 @@
   padding: 2rem;
   display: flex;
   flex-direction: column;
-  background: white;
+  background: transparent;
 }
 
 .monthHeader {
@@ -96,7 +96,7 @@
 
 .monthHeader h2 {
   font-size: 2.5rem;
-  color: var(--primary-color, #333);
+  color: var(--primary-color, var(--foreground));
   text-transform: uppercase;
   letter-spacing: 2px;
 }

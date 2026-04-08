@@ -1,3 +1,5 @@
+import './globals.css';
+
 export const metadata = {
   title: 'Creative Wall Calendar',
   description: 'An interactive, premium wall calendar with mindmap notes.',
